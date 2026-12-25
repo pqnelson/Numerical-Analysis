@@ -12,14 +12,14 @@ not. The \ieee-754 standard specifies \NaN\ is encoded as $(s,m,e_{\text{max}})$
 for $m>0$ and $s\in\{0,1\}$ arbitrary, but does not specify how to
 distinguish a quiet from a signaling \NaN. The 2008 revision suggests
 \begin{enumerate}
-\item For $\beta=2$, the most significant bit of the mantissa should be an
+\item For $\beta=2$, the most significant bit of the significand should be an
   ``\verb|is_quiet|'' flag (which is 1 for quiet \NaN\ and 0 for signaling)
 \item For $\beta=10$, the top five bits of the combination field after
   the sign bit is set to 1. The sixth bit of the field is the ``\verb|is_quiet|''
   flag.
 \end{enumerate}
 We must stress that different processors have different conventions. For
-example, Intel has the second most significant bit of the mantissa set
+example, Intel has the second most significant bit of the significand set
 to 1 for ``quiet \NaN\ Floating-Point Indefinite''.
 
 \begin{defn}

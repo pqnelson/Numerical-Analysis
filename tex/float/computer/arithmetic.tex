@@ -7,7 +7,7 @@ hardware.
 \begin{danger}
   Although we call the following sketches ``algorithms'', they are not
   sufficient for hardware implementers. We suppose there is a sensible
-  way to add, subtract, multiply, and divide the mantissas. The
+  way to add, subtract, multiply, and divide the significands. The
   algorithms produced can easily be transformed into a
   flow-chart. Assertions and comments are placed in [square brackets].
 \end{danger}
@@ -92,7 +92,7 @@ result to be the sign of the larger value, and assign $s_{z} \gets \XOR(s_{x},s_
 Set $e_{r}\gets e_{x}$. Continue to step A2.
 
 \algstep A2. [{\it Significand alignment\/}] Compute $m_{t}\gets m_{y}\beta^{-(e_{x}-e_{y})}$
-shifting the mantissa $m_{y}$ to the right by $e_{x}-e_{y}$ digit
+shifting the significand $m_{y}$ to the right by $e_{x}-e_{y}$ digit
 positions. Continue to step A3.
 
 \algstep A3. Compute the result significand $m_{r}\gets m_{x} + (-1)^{s_{z}}m_{t}$
@@ -294,7 +294,7 @@ $n$-bit numbers has complexity $\bigO(n\log_{10}(n))$ and adding two
 $n$-bit numbers has complexity $\Omega(n)$. So in the best possible
 world, adding two 64-bit floating-point numbers together has complexity
 $\sim64$ steps, and multiplying two 64-bit floating-point numbers has
-the complexity of multiplying the 52-bit mantissas and adding the 11-bit
+the complexity of multiplying the 52-bit significands and adding the 11-bit
 exponents $\sim 52\log_{10}(52)+11\approx 100.232$ steps. This suggests
 that floating-point multiplication for double-precision numbers is
 approximately $1.56613A$ where $A$ is the cost of adding
@@ -304,12 +304,12 @@ We can similarly show that given an $n$-digit number $x$, computing
 $1/x$ using the Newton--Raphson method requires
 $\log_{2}((n+1)/\log_{2}(17))$ iterations. Each iteration requires $2$
 multiplication operations and 1 subtraction operation. For 52-bit
-mantissas, this requires 4 iterations. The total complexity for division
+significands, this requires 4 iterations. The total complexity for division
 would be $4M(n)+4A$ for the inversion of the denominator, and another
 $M(n)$ for multiplying the numerator by the inverted denominator, for a
-total of $5M(n)+4A$ steps for dividing the mantissas. This
+total of $5M(n)+4A$ steps for dividing the significands. This
 would be for double-precision arithmetic about $654.161$ steps for the
-mantissas alone, and a further $11$ steps for the exponents. This
+significands alone, and a further $11$ steps for the exponents. This
 combines to be $10.393A$ where $A$ is the cost of a floating-point addition.
 
 If these estimates are correct, then division should cost about $6.6$

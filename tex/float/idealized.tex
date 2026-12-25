@@ -7,7 +7,7 @@ We begin by studying a ``toy model'' of floating-point numbers.
   \begin{equation}
     \FF_{\beta,t} = \{\, (s,m,e)\mid s=\pm1, 0\leq m<\beta^{t},e\in\ZZ\,\}
   \end{equation}
-  where $m$ is the \define{Mantissa}, $s$ is the \define{Sign}, and $e$ is the
+  where $m$ is the \define{Significand}, $s$ is the \define{Sign}, and $e$ is the
   \define{Exponent}. We interpret $(s,m,e)$ as the rational number
   \begin{equation}
     \fl^{-1}_{\beta,t}(s,m,e) = s(m/\beta^{t})\beta^{e}\in\QQ
@@ -24,7 +24,7 @@ encoding a real number as a floating point number, so we can describe it
 as a function.
 \end{rmk}
 
-\begin{rmk}[Standard values for $\beta$, $t$]\index{Double-Precision!Mantissa Precision}\index{IEEE-754@\ieee-754!Mantissa Precision}
+\begin{rmk}[Standard values for $\beta$, $t$]\index{Double-Precision!Significand Precision}\index{IEEE-754@\ieee-754!Significand Precision}
   The \ieee-754 standard specifies that $\beta=2$ or $\beta=10$. Further,
   for $t$, we have the following table of possible values:
 \begin{table}[h!]
@@ -211,7 +211,7 @@ function $\fl^{-1}\colon\FF_{\beta,t}\into\QQ$ defined by:
       \end{itemize}
   \end{itemize}
   Observe for $\beta=2$, this simplifies to examining the last bit in
-  the mantissa of $x$ to see if it's even (i.e., 0) or odd (i.e., 1),
+  the significand of $x$ to see if it's even (i.e., 0) or odd (i.e., 1),
   and $\delta x$ has $e'=e-t$ (which encodes $\delta m\geq1/2$) or
   $e'<e-t$ (encoding $\delta m<1/2$).
 \end{defn}
@@ -280,7 +280,7 @@ for each $s\in\{0,1\}$, $m\in\{\beta/2,\dots,\beta-1\}$, and $e\in\ZZ$.
 
 Now, to prove it's not bijective, we just need to prove it's not
 injective. Take $x = (-1)^{s}(m/\beta^{t})\beta^{e}\in\QQ$. Then for
-any real number $\delta x$ with its mantissa $\delta m$ satisfying
+any real number $\delta x$ with its significand $\delta m$ satisfying
 $0\leq \delta m<\beta^{t-1}/2$, we see
 \begin{equation}
   \fl_{\beta,t}(x + \delta x) = \fl_{\beta,t}(x).
@@ -323,7 +323,7 @@ Hence $\fl_{\beta,t}$ is surjective but not injective.
     \fl_{10,1}\left(\bigcup_{n\in\ZZ}10^{n}S\right).
   \end{equation}
   How do we encode, say, $10.5$ in this system? We have only 1 digit in
-  the mantissa, so we would have to round to the nearest
+  the significand, so we would have to round to the nearest
   number\footnote{There are other rounding schemes possible, e.g.,
   ``always round down'', ``always round up'', rounding towards infinity,
   etc.}. For this particular system, we have the distribution of numbers
@@ -360,7 +360,7 @@ $\FF_{\beta,t}$ exactly.
   positive integer such that $\beta^{s-1}\leq k<\beta^{s}$. Then we
   claim $(0, \beta^{t-s}k, s-t)$ encodes $k$ exactly:
   $\beta^{s-1}\beta^{t-s}=\beta^{t-1}\leq \beta^{t-s}k < \beta^{s}\beta^{t-s}$
-  is a valid mantissa, and $s-t$ is a valid exponent.
+  is a valid significand, and $s-t$ is a valid exponent.
 \end{proof}
 
 \begin{puzzle}
@@ -702,14 +702,14 @@ which can be arbitrarily large if $x$ is arbitrarily close to $y$.
   trivial.
 
   The nontrivial case is when $e_{x}-e_{y}=1$. The claim is that
-  $\beta m_{x}-m_{y}$ is represented by a valid mantissa. We observe
-  that the mantissa $m_{x}$ satisfies the inequality
+  $\beta m_{x}-m_{y}$ is represented by a valid significand. We observe
+  that the significand $m_{x}$ satisfies the inequality
   \begin{subequations}
   \begin{equation}
     m_{y} \leq \beta m_{x} \leq 2m_{y}
   \end{equation}
   hence
-  \begin{equation}\label{eq:sternbez-lemma:bounds-on-x-mantissa}
+  \begin{equation}\label{eq:sternbez-lemma:bounds-on-x-significand}
     \beta^{t}-1\leq \beta m_{x}\leq 2\beta^{t}-2.
   \end{equation}
   \end{subequations}
@@ -724,7 +724,7 @@ which can be arbitrarily large if $x$ is arbitrarily close to $y$.
   %%   \begin{equation}
   %%     m_{x} = x_{0}x_{1}\dots x_{t-1}
   %%   \end{equation}
-  %%   where Eq \eqref{eq:sternbez-lemma:bounds-on-x-mantissa} tells us
+  %%   where Eq \eqref{eq:sternbez-lemma:bounds-on-x-significand} tells us
   %%   that $x_{0}<2$ (since $\beta m_{x} < 2\beta^{t+1}$), and
   %%   \begin{equation}
   %%     m_{y} = y_{0}y_{1}\dots y_{t-1}
@@ -739,7 +739,7 @@ which can be arbitrarily large if $x$ is arbitrarily close to $y$.
   %%      & z_{0} & z_{1} & z_{2} & \dots & z_{t-1} & z_{t}
   %%   \end{array}
   %% \end{equation}
-  %% produces a valid mantissa.
+  %% produces a valid significand.
 
   %% We see that
   %% \begin{equation}

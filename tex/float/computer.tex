@@ -26,19 +26,19 @@ implementation, and we have grounds for preferring a radix $\beta=2$.
     \mathbb{F}_{\beta,t,e_{\text{min}},e_{\text{max}}} = \{(s,m,e)\in\ZZ^{3}|
     s\in\{0,1\}, 0\leq m<\beta^{t}, e_{\text{min}}\leq e\leq e_{\text{max}}\}.
   \end{equation}
-  We call $m$ the \define{Mantissa} (or \emph{Significand}), $s$ the
+  We call $m$ the \define{Significand} (or, anachronistically, the \emph{Mantissa}), $s$ the
   \define{Sign}, and $e$ the \define{Exponent}.
 \end{defn}
 
 
 \begin{danger}
-  In practice, it's not uncommon to interpret the mantissa $m$ as
+  In practice, it's not uncommon to interpret the significand $m$ as
   $f=m/\beta^{t}$ a fraction between $1/\beta\leq f<1$. The \ieee-754
   standard treats floating-point numbers in this manner, as does
   Knuth~\cite{taocp2}. However, the presentation of material becomes
   rather complicated when working with a fraction $f$ instead of an
   integer $m$. For this reason, we will continue working with the
-  mantissa $m$ as an integer.
+  significand $m$ as an integer.
 \end{danger}
 
 
@@ -88,7 +88,7 @@ implementation, and we have grounds for preferring a radix $\beta=2$.
     
     write(bin, '(B64.64)') x
     
-    print *, 'Sign Exponent     Mantissa '
+    print *, 'Sign Exponent     Significand '
     print *, bin(1:1), '    ', bin(2:12), '  ', bin(13:64)
   end subroutine
   \end{fortran}
@@ -113,7 +113,7 @@ implementation, and we have grounds for preferring a radix $\beta=2$.
 
 \begin{defn}
   Floating-point numbers with $\beta=2$ and $e>e_{\text{min}}$, we may
-  assume the mantissa $m$ has implicitly a leading-bit of 1,
+  assume the significand $m$ has implicitly a leading-bit of 1,
   called the \define[Floating-Point Number!Implicit Leading Bit]{Implicit Leading Bit}.
 \end{defn}
 
@@ -174,7 +174,7 @@ have $0<m<\beta^{t-1}$. Then we define the transformation
 \begin{equation}
   (s,m,e)\to(s,m\beta^{\ell},e-\ell)
 \end{equation}
-where $\ell$ is the number of leading zeroes of the mantissa, the
+where $\ell$ is the number of leading zeroes of the significand, the
 transformation is defined as \define{Normalization}.
 \end{defn}
 
@@ -189,7 +189,7 @@ The normal and subnormal floating-point representations are unique.
 \end{thm}
 \begin{proof}
 \textsc{Case 1:} for subnormal floating-point numbers, they are clearly
-unique since it amounts to a choice of sign and mantissa.
+unique since it amounts to a choice of sign and significand.
 
 \textsc{Case 2:} for normal floating-point numbers, suppose
 $(s_{1},m_{1},e_{1})$ and $(s_{2},m_{2},e_{2})$ encode the same number

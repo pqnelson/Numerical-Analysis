@@ -15,6 +15,10 @@ numerical.pdf
 # assembly output
 *.s
 
+# Fortran output
+*.mod
+*.o
+
 # bibtex output
 *.blg
 *.bbl

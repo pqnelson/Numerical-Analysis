@@ -1,4 +1,4 @@
-\chapter{Direct Methods for Solving Systems of Linear Equations}
+\chapter[Direct methods]{Direct Methods for Solving Systems of Linear Equations}
 
 We assume the reader is a mathematician who is familiar with linear
 algebra, so we won't dedicate a section for introducing notions like
@@ -353,10 +353,15 @@ consistent matrix norm on $\RR^{n\times n}$. We define the
 \begin{equation}
 \condition(A) := \|A\|\cdot\|A^{-1}\|.
 \end{equation}
+The heuristic is, when $\condition(A)=10^{k}$, up to $k$ digits of
+accuracy may be lost \emph{on top of} what would be lost to the numerical
+method (due to loss of precision from arithmetic methods).
 \end{definition}
 
 \begin{rmk}
-Observe the condition number requires a choice of matrix norm.
+Observe the condition number requires a choice of matrix norm. Usually
+nice consequences follow if we use the Euclidean $2$-norm, but we could
+also get a few nice consequences with the infinity-norm.
 \end{rmk}
 
 \begin{rmk}
@@ -376,7 +381,7 @@ induced matrix norm,
 \end{equation}
 and if $\vec{x}\neq\vec{0}$ and $\vec{b}\neq\vec{0}$,
 \begin{equation}\label{eq:gaussian-elim:cond-number-bounds-error-magnification}
-\frac{\|\vec{x}-\vec{x}_{c}\|}{\|\vec{x}\|}\leq\|A\|\cdot\|A^{-1}\|\frac{\|\vec{r}\|}{\|\vec{b}\|}.
+\frac{\|\vec{x}-\vec{x}_{c}\|}{\|\vec{x}\|}\leq\|A\|\cdot\|A^{-1}\|\frac{\|\vec{r}\|}{\|\vec{b}\|}=\condition(A)\frac{\|\vec{r}\|}{\|\vec{b}\|}.
 \end{equation}
 \end{subequations}
 \end{theorem}
